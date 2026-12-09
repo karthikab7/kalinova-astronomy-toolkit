@@ -1,11 +1,13 @@
 # Release checkpoints and research-tool backlog
 
-v0.2.0 completes the Light Curve Explorer release and optical Spectrum Explorer (Phases 1 and 2A). Stop here. Later work should ship one verified milestone at a time, retaining the explicit format-adapter boundary.
+v0.3.0 completes the modern home and first browser FITS Image Viewer, including circle/box pixel statistics. The current work order supersedes the earlier milestone ordering. Stop after this image release.
 
-1. **Next: X-ray spectrum review (2B).** Start with a documented exported data/model/residual table and a known synthetic or reusable reference. Keep each quantity distinct. PHA support requires independently verified channel/energy mapping, grouping, quality, response and background dependencies; axes stay in channels when energy cannot be justified. No automated fitting or physical inference.
-2. **Gamma-ray SED review (2C).** An explicit table of energy bins and the declared flux quantity, errors and upper limits. Upper limits need distinct symbols and documented conventions. Validate plotted values against a reference table. No event-level likelihood analysis.
-3. **FITS image inspector, first release.** 2D images, stretch, pan/zoom, pixel coordinates/values and valid WCS sky coordinates. Read FITS/WCS documentation and verify known pixels and WCS fixtures first.
-4. **FITS regions, separate release.** Circle/box regions, pixel versus sky coordinates, statistics and export with known fixtures. DS9 import/export and overlays remain later candidates.
+1. **Next: light-curve analysis.** Preserve CSV inspection; add one documented FITS light-curve adapter with time system, epoch, uncertainty and exposure/GTI metadata. Validate binning, weighted mean and constant-rate test under a justified error model. Event extraction is a separate mission adapter.
+2. **Lomb–Scargle, separate milestone.** Explicit frequency range and sampling limits, synthetic signal recovery; candidate period is not a significance claim.
+3. **Optical measurements.** One verified FITS table, continuum windows, integrated flux and equivalent width with signs/uncertainty/failure conditions. 2D spectrum extraction separately requires trace, background and dispersion validation.
+4. **X-ray spectrum review.** Explicit data/model/residual table, then validated PHA/response/background handling. Mission-specific extraction should use established mission software, chosen from the public X-ray workflow; no script wraps an unvalidated command as a successful science result. Fitting needs its own validated backend/reference.
+5. **Gamma-ray points and broadband SED.** Preserve energy bins, flux definitions and limits. Common-convention conversions require full metadata; mixed epochs flagged. Event likelihood, corrections and fitting are separate.
+6. **Later image milestones.** DS9 interchange, aligned multiband/catalogue overlays, cubes and specialised products each need their own format references and fixtures. No extra band is listed from filename alone.
 
 Research-derived backlog ranked after these milestones (product judgment, not a measured demand ranking):
 

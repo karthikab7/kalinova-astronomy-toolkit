@@ -34,7 +34,7 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':1440,'height':1200},device_scale_factor=1)
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(BASE)
- page.get_by_role('heading',name='Inspect data. Preserve your choices.').wait_for()
+ page.get_by_role('heading',name='A closer look at your data.').wait_for()
  page.get_by_role('link',name='Open Light Curve Explorer',exact=True).click()
  page.get_by_role('heading',name='X-ray Light Curve Explorer',exact=True).wait_for()
  page.locator('.js-plotly-plot').wait_for()

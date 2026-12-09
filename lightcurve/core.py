@@ -9,7 +9,7 @@ import zipfile
 from collections import Counter
 from datetime import datetime, timezone
 
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 COLUMNS = ('time', 'rate', 'rate_error')
 TIME_UNITS = ('s', 'ks', 'day')
 RATE_UNITS = ('count/s', 'count/ks')

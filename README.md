@@ -2,7 +2,25 @@
 
 Small local tools for research groups to inspect existing data, preserve selections and evaluate a scoped software pilot. By K. Balasubramaniam / Kalinova Pvt Ltd, Bengaluru.
 
-**Release v0.2.0: Light Curve Explorer + Optical Spectrum Explorer (Phases 1 and 2A).** All examples are synthetic. The interactive tools need a local Python server; the website screenshots are previews. No hosted app URL is configured. No API key, ChatGPT account or cloud data service is required.
+**v0.3.0 adds a public browser workbench and FITS Image Viewer.** [Try an example now](https://karthikab7.github.io/kalinova-astronomy-toolkit/image.html) · [Workbench home](https://karthikab7.github.io/kalinova-astronomy-toolkit/). All examples are synthetic. The FITS viewer runs in the browser with no install and no file upload to a server. The existing light-curve and spectrum explorers still need a local Python server; their screenshots are previews. No API key, ChatGPT account or cloud data service is required.
+
+## FITS Image Viewer — two-minute browser demo
+
+![Synthetic FITS image workspace](assets/image-workspace.png)
+
+Open the browser example, pan/zoom and fit to view, change display stretches/colormaps, inspect pixels and supported celestial WCS, add a circle or box, and export its raw pixel statistics and settings. Switch to the synthetic X-ray example and select COUNTS or EXPOSURE HDUs. The metadata panel identifies the selected HDU, units, coordinate frame and input hash. Pointer and keyboard controls are documented on screen.
+
+Supported subset: 2D uncompressed primary/IMAGE FITS arrays, BITPIX 8/16/32/−32/−64, BSCALE/BZERO and integer BLANK; undistorted TAN celestial WCS in degrees using CD or PC+CDELT, with ICRS or FK5 J2000. Other WCS stays pixel-only with feedback. No cubes, compressed/mission event products, DS9 interchange, overlays, calibration or source detection. Pixel-centre masks have inclusive boundaries and exclude non-finite values. These are raw array summaries, not background-subtracted photometry.
+
+[Formats, numerical definitions and fixtures](docs/image-viewer.md) · [Capability checklist](docs/release-checklist.md) · [Audit](docs/audit-v0.3.0.md).
+
+For a fully local browser viewer, from this checkout:
+
+```bash
+python3 -m http.server 8004 --bind 127.0.0.1
+```
+
+Open **http://127.0.0.1:8004/**. Do not open the HTML as `file://`, since module/example loading requires HTTP. No Node install/build is needed to run it. A pilot can validate one group's image-product/WCS/unit convention against an independent reference viewer and deliver reproducible region summaries.
 
 ## Quick start
 
@@ -18,7 +36,7 @@ python3 -m venv .venv
 
 Open **http://127.0.0.1:8501** and choose a tool from the home page/sidebar. On Windows, replace `.venv/bin/python` with `.venv\Scripts\python.exe`. Stop with Ctrl+C. Installation needs internet; inspection does not. Launch from the repository root to load the local-only server/telemetry settings.
 
-Each tool can also run separately from this repository root:
+The FITS viewer also appears in the Streamlit sidebar using the same offline browser code. Each Python explorer can also run separately from this repository root:
 
 ```bash
 .venv/bin/python -m streamlit run lightcurve/app.py --server.address 127.0.0.1
@@ -68,7 +86,9 @@ The centroid uses trapezoidal sampled moments with signed continuum-subtracted f
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Core tests include exact exported counts/bounds/hashes, bad inputs, duplicate policy, a symmetric Gaussian reference centroid and a hand-calculated irregular-grid centroid. Streamlit smoke tests exercise both default examples. `tests/browser_check.py` additionally exercises actual uploads/downloads, zoom, units gates and failure cases; it needs Playwright/Chromium as developer tools and a running toolkit on port 8502 (`TOOLKIT_URL` overrides the URL). They are not runtime dependencies. See [verification record](docs/verification.md).
+The browser FITS calculation layer has eight Node test groups: run `node tests/fits.test.mjs` (Node 20+). `tests/image_browser_check.py` exercises the real image workflow with Playwright/Chromium and a static server on port 8004. Fixture regeneration uses Astropy/NumPy only as developer tools.
+
+Core Python tests include exact exported counts/bounds/hashes, bad inputs, duplicate policy, a symmetric Gaussian reference centroid and a hand-calculated irregular-grid centroid. Streamlit smoke tests exercise both default examples. `tests/browser_check.py` additionally exercises actual uploads/downloads, zoom, units gates and failure cases; it needs Playwright/Chromium as developer tools and a running toolkit on port 8502 (`TOOLKIT_URL` overrides the URL). They are not runtime dependencies. See [verification record](docs/verification.md).
 
 [Data sources and reuse](docs/data-sources.md) · [MIT license](LICENSE) · [Release notes](CHANGELOG.md).
 
@@ -76,6 +96,6 @@ Core tests include exact exported counts/bounds/hashes, bad inputs, duplicate po
 
 A first paid pilot can adapt **one group's agreed table format**, preserve their unit/time/coordinate conventions and add batch manifests, with exported record IDs and numeric outputs checked against independent reference fixtures. Deliverables: local installation, source, documented schema/methods, acceptance tests and handover. A science reviewer approves the conventions; the tool does not establish a physical result.
 
-This release does not support telescope FITS/PHA ingestion, GTIs, timing conversion, automated fitting, variability inference, X-ray spectra, gamma-ray SEDs or FITS images. **Next milestone: Phase 2B, an explicit X-ray spectrum review adapter.** See the [ranked backlog](docs/backlog.md). Later milestones ship separately when verified.
+FITS support here is for images only. This release does not support FITS light-curve/spectral adapters, PHA, GTIs, timing conversion, automated fitting, variability inference, X-ray spectra or gamma-ray SEDs. **Next milestone under the current work order: light-curve analysis with one documented FITS time-series adapter, binning and justified constant-rate tests. Lomb–Scargle remains a separate milestone.** See the [ranked backlog](docs/backlog.md). Later milestones ship separately when verified.
 
 [Kalinova](https://karthikab7.github.io/kalinova/#astronomy-toolkit) · [K. Balasubramaniam's research site](https://karthikab7.github.io/#astronomy-toolkit).

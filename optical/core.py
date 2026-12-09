@@ -100,7 +100,7 @@ def export_run(raw,filename,wavelength_unit,flux_unit,convention,kind,lower,uppe
     exported=[dict(**r,data_kind=kind,wavelength_unit=wavelength_unit,flux_unit=flux_unit,wavelength_convention=convention,source_filename=filename,input_sha256=digest) for r in selected]
     data=csv_bytes(exported,fields)
     audit_data=csv_bytes(audit,['source_row',*cols,'status','reason'])
-    summary=dict(tool='Optical Spectrum Explorer',version='0.2.0',adapter=ADAPTER,created_utc=datetime.now(timezone.utc).isoformat(),source_filename=filename,input_sha256=digest,data_kind=kind,
+    summary=dict(tool='Optical Spectrum Explorer',version='0.3.0',adapter=ADAPTER,created_utc=datetime.now(timezone.utc).isoformat(),source_filename=filename,input_sha256=digest,data_kind=kind,
         units=dict(wavelength=wavelength_unit,flux=flux_unit,flux_error=flux_unit if 'flux_error' in cols else None),wavelength_convention=convention,
         window=dict(start=lower,end=upper,boundaries='inclusive; no interpolated endpoints'),
         rows=dict(input=len(audit),retained=len(rows),excluded=len(audit)-len(rows),selected=len(selected),outside_window=len(rows)-len(selected)),centroid=measurement,

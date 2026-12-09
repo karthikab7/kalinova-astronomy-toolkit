@@ -39,4 +39,4 @@ Synthetic fixture: a noiseless Gaussian with centre 5000 Angstrom and sigma 4 An
 
 ## Scope boundary
 
-Phase 1 and Phase 2A only. No FITS/PHA/response mapping, automated fitting, X-ray spectrum adapter, gamma-ray SED adapter or FITS image inspection. Each next adapter needs documentation, a reusable example and independent unit/output checks before release.
+These table adapters remain inspection-only in v0.3.0. FITS image inspection is separately documented in [image-viewer.md](image-viewer.md); it does not add FITS light-curve or spectrum import, response mapping, extraction or fitting. Each next adapter needs documentation, a reusable example and independent unit/output checks before release.

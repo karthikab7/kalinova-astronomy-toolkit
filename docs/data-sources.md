@@ -11,3 +11,7 @@ All bundled inputs are synthetic and created for this toolkit. No observations, 
 | `assets/*-preview.png` | Screenshots of the local tools using bundled synthetic examples | Software previews, not research figures. |
 
 These synthetic fixtures, screenshots and code are distributed under the repository's MIT license. Dependencies retain their own licenses. External documentation links are references, not bundled content. No public observatory dataset is redistributed in v0.2.0.
+
+## v0.3.0 image fixtures
+
+`images/generate_fixtures.py` creates all FITS files in `images/data/`: synthetic optical ADU and X-ray count/exposure arrays, a known 4×3 array, five BITPIX fixtures, BSCALE/BZERO/BLANK fixture, and intentionally unsupported cube/invalid input. The reference JSON records Astropy pixel/WCS results. Examples are invented images, not real objects. FITS headers can carry varying generation-time checksum comments; the current files are identified by their input SHA-256 in exports. `assets/image-preview.png` and `image-workspace.png` are screenshots of that synthetic browser workflow. All new fixtures/screenshots are under the same MIT license.
