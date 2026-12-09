@@ -11,3 +11,5 @@ First public toolkit release, completing Phases 1 and 2A.
 - Keep data/model origin explicit; no residual guessing, automated fitting or physical inference.
 
 X-ray spectra (2B), gamma-ray SEDs (2C) and FITS images are not part of this release.
+
+The GitHub OAuth login could publish code but not create Actions workflows. The proposed CI workflow is provided as a template; this release was validated locally.
