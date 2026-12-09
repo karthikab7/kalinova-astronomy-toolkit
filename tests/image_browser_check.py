@@ -40,10 +40,22 @@ with sync_playwright() as p:
  assert result['regions'][1]['statistics']['nonfinite']==1
  assert result['hdu']['index']==0 and result['unit']=='adu' and len(result['input_sha256'])==64
  assert result['wcs']['valid'] and 'ICRS' in result['wcs']['frame']
- # Cursor event uses inverse canvas mapping; known fixture at fit scale has 0 at lower left.
- box=page.locator('#canvas').bounding_box()
- page.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2)
- assert 'Pixel X=' in page.locator('#readout').inner_text()
+ # Independent cursor mapping at opposite corners of the known 4x3 image.
+ box=page.locator('#canvas').bounding_box();scale=min(box['width']/4,box['height']/3)*.93
+ px=(box['width']-4*scale)/2;py=(box['height']-3*scale)/2
+ for x,y,value in [(0,0,'0.0000000'),(3,2,'11.000000')]:
+  page.mouse.move(box['x']+px+(x+.5)*scale,box['y']+py+(3-y-.5)*scale)
+  text=page.locator('#readout').inner_text()
+  assert f'X={x}, Y={y}' in text and f'value={value}' in text,text
+ # Invalid display limits do not rewrite exported settings from the last valid render.
+ page.locator('#low').fill('0');page.locator('#low').dispatch_event('change')
+ page.locator('#high').fill('11');page.locator('#high').dispatch_event('change')
+ page.locator('#high').fill('-1');page.locator('#high').dispatch_event('change')
+ page.get_by_role('alert').get_by_text('Display limits must be finite',exact=False).wait_for()
+ with page.expect_download() as d:page.get_by_role('button',name='Export regions & statistics',exact=True).click()
+ exported=json.loads(Path(d.value.path()).read_text())
+ assert exported['display']['low']==0 and exported['display']['high']==11
+ page.locator('#high').fill('11');page.locator('#high').dispatch_event('change')
  # Failure retains previous image and reports rejection.
  page.locator('#file').set_input_files(ROOT/'images/data/invalid.fits')
  page.get_by_role('alert').get_by_text('Not a complete FITS',exact=False).wait_for()

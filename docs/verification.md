@@ -24,6 +24,8 @@ Automated CI template: `docs/ci-workflow.yml.example`. A repository owner with w
 - Known masks independently give circle sum 20 (4 finite of 5 centres) and box sum 40 (8 finite of 9 centres). Reference WCS at pixel (1,1) gives (150,2) deg. Off-reference coordinates agree with Astropy to <1e-9 deg.
 - Chromium acceptance check passes optical/X-ray examples, HDU selection, real FITS upload, pixel/WCS probe, keyboard pan/zoom/probe, display controls, numeric/pointer circle/box creation, exported JSON and SHA-256, rejected bad/cube uploads with previous-image feedback, panel collapse, mobile width and primary home navigation. Network inspection during this workflow saw GET requests only, with no upload submissions.
 - Both existing Python browser workflows were rerun successfully. The offline Streamlit image wrapper loads the same example and calculates region statistics. No new Python runtime dependency was added.
-- Public deployment checks are recorded in the capability checklist once complete. No later analysis/extraction functionality is implied by an image-viewer release.
+- The full image workflow also passed on the public Pages URL. Both updated websites were opened at desktop/mobile widths and their example links followed into the working viewer. Exact runtime/site refs are recorded in the capability checklist. No later analysis/extraction functionality is implied by an image-viewer release.
 
 Browser reference implementation is Astropy 8.0.1 / NumPy 2.5.0 used only to generate developer fixtures. Node 20.20.2 runs the pure calculation checks. Public runtime is native JavaScript/Canvas with no external package/CDN dependency.
+
+Pages deploys succeeded for toolkit `8cbb29b`, Kalinova `59d9ec8` and personal site `2e7d45a`. These deploy checks are distinct from automated numerical-test CI, which remains a template because of the OAuth workflow scope. The final release-doc update does not change tested runtime code.
