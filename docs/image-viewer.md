@@ -16,7 +16,9 @@ Keyboard: native labelled form controls and buttons; canvas arrows pan, +/− zo
 
 Uncompressed primary and IMAGE-extension HDUs with exactly two non-empty axes. Big-endian BITPIX **8, 16, 32, −32, −64**. BSCALE and BZERO are applied to the decoded values; integer BLANK and floating non-finite values are handled as invalid pixels. HDUs are identified by their 0-based file index and EXTNAME/type; unsupported HDUs are listed with a reason and cannot be selected. The selected image HDU supplies its own header; primary-header WCS is not silently inherited.
 
-Limits: **32 MiB file, 64 HDUs, 10,000 header cards per HDU, 4,194,304 pixels per selected image**. Files must contain standard complete 2880-byte blocks. A failed import leaves the previous valid image visible with an explicit message. Display controls and exports use the last valid display limits. The raw input SHA-256 identifies the original bytes; no file is sent to a server or stored remotely by the viewer.
+Limits: **2 GiB file, 64 HDUs, 10,000 header cards per HDU, 1 GiB of image data and 268,435,456 pixels (16384 × 16384) per selected image**.
+
+**Large-file mode.** Headers are scanned block by block and only the selected HDU's bytes are read, so the whole file is never held in memory. Images above 4,194,304 pixels (2048 × 2048) are shown as an N × N binned preview (N = ceil(√(pixels / 4,194,304)); each display pixel is the mean of the finite full-resolution pixels in its block). The preview changes the display only: pixel readout, region statistics and JSON export always use the full-resolution values, and the export records `display_preview` with the bin factor. A single region may cover at most 16,777,216 image pixels. Files above 32 MiB are hashed incrementally in the page; export waits until the SHA-256 is complete. Practical limits depend on the browser's memory. Files must contain standard complete 2880-byte blocks. A failed import leaves the previous valid image visible with an explicit message. Display controls and exports use the last valid display limits. The raw input SHA-256 identifies the original bytes; no file is sent to a server or stored remotely by the viewer.
 
 Not supported: gzip/tiled compression, random groups, BITPIX=64 integer decoding, binary/ASCII table data, event lists, cubes, alternate/lookup WCS or specialised mission products. CHECKSUM/DATASUM are not validated; SHA-256 is an identity check, not scientific validation. BUNIT is displayed verbatim, or as unspecified when absent; no unit conversion or instrument calibration is inferred.
 
@@ -52,7 +54,7 @@ These are raw array summaries: no background subtraction, PSF weighting, source 
 - WCS reference pixel at zero-based `(1,1)` is analytically **RA=150°, Dec=2°**. Off-reference rotated-WCS values for both band examples are compared with Astropy `all_pix2world` to <1e−9 deg.
 - All five supported BITPIX types have valid-value and truncated-input checks. Scaling/BLANK, no-WCS, bad bytes, cubes, clipping and empty masks have separate checks.
 
-Run `node tests/fits.test.mjs` (Node 20+) for eight calculation test groups. Run `python3 tests/image_browser_check.py` with Playwright/Chromium and the static server running for actual input, cursor, region, export, keyboard and mobile checks. Developer-only fixture regeneration needs NumPy/Astropy; neither is a browser runtime dependency. Existing Python explorer tests remain separate.
+Run `npm test` (Node 20+) for the calculation tests, including large-file mode (`tests/large.test.mjs`). Run `python3 tests/image_browser_check.py` with Playwright/Chromium and the static server running for actual input, cursor, region, export, keyboard and mobile checks, and `python3 tests/large_browser_check.py` for a >32 MiB upload checked against NumPy. Developer-only fixture regeneration needs NumPy/Astropy; neither is a browser runtime dependency. Existing Python explorer tests remain separate.
 
 ## Official documentation consulted
 

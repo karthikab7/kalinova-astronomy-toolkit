@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.4.0 — 2026-12-10
+
+- Large-file mode for the FITS viewer: files up to 2 GiB (was 32 MiB) and images up to 16384 × 16384 pixels (was 2048 × 2048).
+- Headers are scanned in blocks and only the selected HDU is read; big images get a binned display preview while pixel readout, region statistics and export use full-resolution values.
+- Incremental in-page SHA-256 for large inputs; export records the display binning.
+- New tests: blob parser agrees with the in-memory parser on all fixtures; large float and scaled-integer images; region statistics checked against brute force and NumPy; >32 MiB browser upload.
+
 ## v0.3.0 — 2026-12-09
 
 - Add a public, responsive browser workbench with a primary example action and explicit support matrix.

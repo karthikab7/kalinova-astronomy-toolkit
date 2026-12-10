@@ -10,7 +10,7 @@ Small local tools for research groups to inspect existing data, preserve selecti
 
 Open the browser example, pan/zoom and fit to view, change display stretches/colormaps, inspect pixels and supported celestial WCS, add a circle or box, and export its raw pixel statistics and settings. Switch to the synthetic X-ray example and select COUNTS or EXPOSURE HDUs. The metadata panel identifies the selected HDU, units, coordinate frame and input hash. Pointer and keyboard controls are documented on screen.
 
-Supported subset: 2D uncompressed primary/IMAGE FITS arrays, BITPIX 8/16/32/−32/−64, BSCALE/BZERO and integer BLANK; undistorted TAN celestial WCS in degrees using CD or PC+CDELT, with ICRS or FK5 J2000. Other WCS stays pixel-only with feedback. No cubes, compressed/mission event products, DS9 interchange, overlays, calibration or source detection. Pixel-centre masks have inclusive boundaries and exclude non-finite values. These are raw array summaries, not background-subtracted photometry.
+Files up to 2 GiB open in large-file mode: images larger than 2048 × 2048 are displayed binned, while readout and statistics stay at full resolution (see `docs/image-viewer.md`). Supported subset: 2D uncompressed primary/IMAGE FITS arrays, BITPIX 8/16/32/−32/−64, BSCALE/BZERO and integer BLANK; undistorted TAN celestial WCS in degrees using CD or PC+CDELT, with ICRS or FK5 J2000. Other WCS stays pixel-only with feedback. No cubes, compressed/mission event products, DS9 interchange, overlays, calibration or source detection. Pixel-centre masks have inclusive boundaries and exclude non-finite values. These are raw array summaries, not background-subtracted photometry.
 
 [Formats, numerical definitions and fixtures](docs/image-viewer.md) · [Capability checklist](docs/release-checklist.md) · [Audit](docs/audit-v0.3.0.md).
 
@@ -86,7 +86,7 @@ The centroid uses trapezoidal sampled moments with signed continuum-subtracted f
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The browser FITS calculation layer has eight Node test groups: run `node tests/fits.test.mjs` (Node 20+). `tests/image_browser_check.py` exercises the real image workflow with Playwright/Chromium and a static server on port 8004. Fixture regeneration uses Astropy/NumPy only as developer tools.
+The browser FITS calculation layer has Node tests: run `npm test` (Node 20+). `tests/image_browser_check.py` and `tests/large_browser_check.py` exercise the real image workflow with Playwright/Chromium and a static server on port 8004. Fixture regeneration uses Astropy/NumPy only as developer tools.
 
 Core Python tests include exact exported counts/bounds/hashes, bad inputs, duplicate policy, a symmetric Gaussian reference centroid and a hand-calculated irregular-grid centroid. Streamlit smoke tests exercise both default examples. `tests/browser_check.py` additionally exercises actual uploads/downloads, zoom, units gates and failure cases; it needs Playwright/Chromium as developer tools and a running toolkit on port 8502 (`TOOLKIT_URL` overrides the URL). They are not runtime dependencies. See [verification record](docs/verification.md).
 
