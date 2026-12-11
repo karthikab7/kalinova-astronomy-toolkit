@@ -1,4 +1,4 @@
-# FITS Image Viewer — adapter `fits_image_v1`, v0.3.0
+# FITS Image Viewer — adapter `fits_image_v1`, v0.4.0
 
 The static image workspace runs entirely in a browser. Use the [public workbench](https://karthikab7.github.io/kalinova-astronomy-toolkit/) or serve the repository root with `python3 -m http.server 8004 --bind 127.0.0.1`, then open `http://127.0.0.1:8004/image.html`. No Node build, model/API key or backend is required. `streamlit run app.py` also includes an offline wrapper using the exact same calculation and rendering code, with embedded synthetic examples.
 

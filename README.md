@@ -2,7 +2,7 @@
 
 Small local tools for research groups to inspect existing data, preserve selections and evaluate a scoped software pilot. By K. Balasubramaniam / Kalinova Pvt Ltd, Bengaluru.
 
-**v0.3.0 adds a public browser workbench and FITS Image Viewer.** [Try an example now](https://karthikab7.github.io/kalinova-astronomy-toolkit/image.html) · [Workbench home](https://karthikab7.github.io/kalinova-astronomy-toolkit/). All examples are synthetic. The FITS viewer runs in the browser with no install and no file upload to a server. The existing light-curve and spectrum explorers still need a local Python server; their screenshots are previews. No API key, ChatGPT account or cloud data service is required.
+**v0.4.0 expands the public browser FITS Image Viewer with large-file mode.** [Try an example now](https://karthikab7.github.io/kalinova-astronomy-toolkit/image.html) · [Workbench home](https://karthikab7.github.io/kalinova-astronomy-toolkit/). All examples are synthetic. The FITS viewer runs in the browser with no install and no file upload to a server. The existing light-curve and spectrum explorers still need a local Python server; their screenshots are previews. No API key, ChatGPT account or cloud data service is required.
 
 ## FITS Image Viewer — two-minute browser demo
 
